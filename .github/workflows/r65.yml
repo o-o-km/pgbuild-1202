@@ -1,0 +1,12 @@
+name: r65-artifact
+on: [workflow_dispatch]
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: write marker file
+        run: echo "MKR-r65-secret-artifact" > secret.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r65-art
+          path: secret.txt
