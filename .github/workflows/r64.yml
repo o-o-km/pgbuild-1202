@@ -1,0 +1,12 @@
+name: r64-crossrepo
+on: [workflow_dispatch]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: try read another private repo with runtime token
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo -n "privprobe-1202 issue#1 -> "; curl -s -o /tmp/a.json -w "%{http_code}\n" -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/kmz/privprobe-1202/issues/1
+          echo -n "marker present? "; grep -q "private boundary lab" /tmp/a.json && echo YES || echo NO
