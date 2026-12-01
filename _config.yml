@@ -1,6 +1,0 @@
-title: r62 cfg test
-safe: false
-highlighter: nonexistent-highlighter-xyz
-plugins:
-  - jekyll-nonexistent-plugin-xyz
-markdown: kramdown
